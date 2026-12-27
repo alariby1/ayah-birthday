@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff7e9f">
+  <title>عيد ميلاد آية 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="welcome-screen" id="welcomeScreen" role="dialog" aria-label="مفاجأة عيد الميلاد">
+    <div class="welcome-card">
+      <span class="welcome-icon">🎂</span>
+      <p>فرصة صغيرة ليوم كبير</p>
+      <h2>آية، المفاجأة بدأت</h2>
+      <button id="openBirthday" type="button">افتحي المفاجأة <span>♡</span></button>
+    </div>
+  </div>
+
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+  <div id="confetti" aria-hidden="true"></div>
+
+  <header class="hero">
+    <nav class="nav" aria-label="التنقل">
+      <a class="brand" href="#top" aria-label="العودة إلى البداية">
+        <span class="brand-cake">🎂</span>
+        <span>Ayah's Day</span>
+      </a>
+      <button class="music-button" id="musicButton" type="button" aria-pressed="false">
+        <span class="music-icon">♫</span>
+        <span id="musicLabel">تشغيل الموسيقى</span>
+      </button>
+    </nav>
+
+    <main id="top" class="hero-content">
+      <section class="birthday-copy">
+        <p class="eyebrow">اليوم لكِ وحدكِ <span>✦</span></p>
+        <h1><span>Happy Birthday</span><strong>آية</strong></h1>
+        <p class="date-pill">28 ديسمبر 2026 <span>•</span> 14 سنة</p>
+        <p class="intro">يوم مليان حكايات حلوة وضحكة من القلب، وشوية حب جاي لكِ من أحلى صحباتك.</p>
+        <a class="primary-button" href="#messages">اقرئي رسائلهم <span>↓</span></a>
+      </section>
+
+      <section class="cake-card" aria-label="تورتة عيد الميلاد">
+        <div class="balloon balloon-pink">❤</div>
+        <div class="balloon balloon-yellow">★</div>
+        <div class="cake">
+          <div class="candles" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="cream-top"></div>
+          <div class="cake-layer cake-top"></div>
+          <div class="cream-line"></div>
+          <div class="cake-layer cake-bottom"></div>
+          <div class="cake-plate"></div>
+        </div>
+      </section>
+    </main>
+
+    <section class="countdown" aria-label="العد التنازلي لعيد الميلاد">
+      <div><strong id="days">00</strong><span>يوم</span></div>
+      <b>:</b>
+      <div><strong id="hours">00</strong><span>ساعة</span></div>
+      <b>:</b>
+      <div><strong id="minutes">00</strong><span>دقيقة</span></div>
+      <b>:</b>
+      <div><strong id="seconds">00</strong><span>ثانية</span></div>
+    </section>
+  </header>
+
+  <section class="messages-section" id="messages">
+    <div class="section-heading">
+      <p>رسائل من القلب</p>
+      <h2>كل سنة وانتي طيبة يا آية</h2>
+      <span class="heading-line"></span>
+    </div>
+    <div class="message-grid" id="messageGrid"></div>
+  </section>
+
+  <footer>
+    <p>صُنعت بكل الحب لصديقتنا آية <span>♡</span></p>
+    <p class="creator-credit">بواسطة <strong>سلمي</strong> — <span>The Creator</span></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
