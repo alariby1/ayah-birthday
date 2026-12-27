@@ -108,6 +108,41 @@ body {
   justify-content: space-between;
 }
 
+.volume-control {
+  height: 45px;
+  position: absolute;
+  top: 23px;
+  left: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  direction: ltr;
+  border: 1px solid rgba(237, 94, 130, .18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .82);
+  padding: 5px 10px 5px 6px;
+  box-shadow: 0 10px 30px rgba(151, 76, 99, .07);
+  backdrop-filter: blur(8px);
+}
+
+.volume-control button {
+  width: 33px;
+  height: 33px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff5f7;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.volume-control input {
+  width: 92px;
+  height: 5px;
+  accent-color: var(--pink);
+  cursor: pointer;
+}
+
 .brand {
   display: flex;
   gap: 9px;
@@ -587,6 +622,8 @@ footer .creator-credit span {
 @media (max-width: 650px) {
   .nav { height: 78px; padding: 0 18px; }
   .brand { font-size: 14px; }
+  .volume-control { top: 17px; left: 72px; height: 42px; padding-right: 7px; }
+  .volume-control input { width: 62px; }
   .music-button { width: 45px; padding: 6px; }
   #musicLabel { display: none; }
   .hero { min-height: 835px; }

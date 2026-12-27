@@ -127,12 +127,34 @@ setTimeout(() => launchConfetti(45), 700);
 
 const musicButton = document.getElementById("musicButton");
 const musicLabel = document.getElementById("musicLabel");
+const muteButton = document.getElementById("muteButton");
+const volumeSlider = document.getElementById("volumeSlider");
 const welcomeScreen = document.getElementById("welcomeScreen");
 const openBirthday = document.getElementById("openBirthday");
 const backgroundMusic = new Audio("birthday-song.mp3");
 backgroundMusic.loop = true;
 backgroundMusic.preload = "metadata";
+backgroundMusic.volume = Number(volumeSlider.value) / 100;
 let isPlaying = false;
+
+volumeSlider.addEventListener("input", () => {
+  backgroundMusic.volume = Number(volumeSlider.value) / 100;
+  if (backgroundMusic.volume === 0) {
+    muteButton.textContent = "🔇";
+    muteButton.setAttribute("aria-pressed", "true");
+  } else {
+    muteButton.textContent = "🔊";
+    muteButton.setAttribute("aria-pressed", "false");
+  }
+});
+
+muteButton.addEventListener("click", () => {
+  const shouldMute = !backgroundMusic.muted;
+  backgroundMusic.muted = shouldMute;
+  muteButton.textContent = shouldMute ? "🔇" : "🔊";
+  muteButton.setAttribute("aria-pressed", String(shouldMute));
+  muteButton.setAttribute("aria-label", shouldMute ? "تشغيل الصوت" : "كتم الصوت");
+});
 
 async function playBirthdayMusic() {
   try {
