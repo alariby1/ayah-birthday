@@ -30,6 +30,47 @@ const colors = ["#ff9db4", "#ffc96b", "#9ed3d2", "#c7a8da", "#f29bab", "#9fc5a5"
 
 const messageGrid = document.getElementById("messageGrid");
 
+const balloonSky = document.getElementById("balloonSky");
+const balloonPalette = ["#ff7797", "#ffd166", "#70c1b3", "#a78bfa", "#f4a261", "#8ecae6"];
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  balloonPalette.forEach((color, index) => {
+    const balloon = document.createElement("span");
+    balloon.className = "floating-balloon";
+    balloon.style.setProperty("--balloon-color", color);
+    balloon.style.setProperty("--left", `${7 + index * 15}%`);
+    balloon.style.setProperty("--size", `${42 + (index % 3) * 8}px`);
+    balloon.style.setProperty("--duration", `${17 + (index % 5) * 3}s`);
+    balloon.style.setProperty("--delay", `${-index * 3.2}s`);
+    balloonSky.appendChild(balloon);
+  });
+}
+
+function launchCardBurst(card) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.matchMedia("(pointer: fine)").matches) return;
+
+  const rect = card.getBoundingCenterRect?.();
+  const cardRect = card.getBoundingClientRect();
+  const centerX = rect ? rect.x : cardRect.left + cardRect.width / 2;
+  const centerY = rect ? rect.y : cardRect.top + cardRect.height / 2;
+  const burstColors = [getComputedStyle(card).getPropertyValue("--card-tint").trim(), "#ffd166", "#ffffff", "#70c1b3", "#a78bfa"];
+
+  for (let i = 0; i < 12; i++) {
+    const particle = document.createElement("span");
+    const angle = (Math.PI * 2 * i) / 12;
+    const distance = 38 + (i % 3) * 12;
+    particle.className = "color-burst";
+    particle.style.left = `${centerX}px`;
+    particle.style.top = `${centerY}px`;
+    particle.style.setProperty("--burst-color", burstColors[i % burstColors.length]);
+    particle.style.setProperty("--burst-x", `${Math.cos(angle) * distance}px`);
+    particle.style.setProperty("--burst-y", `${Math.sin(angle) * distance}px`);
+    document.body.appendChild(particle);
+    particle.addEventListener("animationend", () => particle.remove());
+  }
+}
+
 friends.forEach((friend, index) => {
   const card = document.createElement("article");
   card.className = "message-card";
@@ -42,6 +83,7 @@ friends.forEach((friend, index) => {
     <div class="friend-name"><i>${icons[index % icons.length]}</i><span>${friend.name}</span>${creatorBadge}</div>
     <p>${friend.message}</p>
   `;
+  card.addEventListener("pointerenter", () => launchCardBurst(card));
   messageGrid.appendChild(card);
 });
 
